@@ -1,1 +1,8 @@
-export class CreateCategoriaDto {}
+import { IsString, IsNotEmpty } from "class-validator";
+
+export class CreateCategoriaDto {
+
+    @IsString()
+    @IsNotEmpty()
+    nombre!: string;
+}
