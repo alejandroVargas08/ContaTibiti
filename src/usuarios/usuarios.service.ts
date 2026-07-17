@@ -1,26 +1,44 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Usuario } from './entities/usuario.entity';
+import { Repository } from 'typeorm';
+
+
 
 @Injectable()
 export class UsuariosService {
-  create(createUsuarioDto: CreateUsuarioDto) {
-    return 'This action adds a new usuario';
+  constructor(
+    @InjectRepository(Usuario)
+    private readonly UsuarioRepository: Repository<Usuario>,
+  ){}
+
+  async create(createUsuarioDto: CreateUsuarioDto){
+    const Usuario = await this.UsuarioRepository.create(createUsuarioDto);
+    return await this.UsuarioRepository.save(Usuario);
   }
 
-  findAll() {
-    return `This action returns all usuarios`;
+  async findAll() {
+    return await this.UsuarioRepository.find();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} usuario`;
+  async findOne(id: string) {
+    const Usuario = await this.UsuarioRepository.findOne({ where: { id } });
+    if (!Usuario) {
+      throw new NotFoundException(`Usuario con id ${id} no fue encontrado`);
+    }
+    return Usuario;
+  }
+  
+  async update(id: string, updateUsuarioDto: UpdateUsuarioDto) {
+    const Usuario = await this.findOne(id);
+    Object.assign(Usuario, updateUsuarioDto);
+    return await this.UsuarioRepository.save(Usuario);
   }
 
-  update(id: number, updateUsuarioDto: UpdateUsuarioDto) {
-    return `This action updates a #${id} usuario`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} usuario`;
+  async remove(id: string) {
+    const Usuario = await this.findOne(id);
+    await this.UsuarioRepository.remove(Usuario)
   }
 }

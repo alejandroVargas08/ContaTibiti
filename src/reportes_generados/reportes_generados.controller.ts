@@ -19,16 +19,16 @@ export class ReportesGeneradosController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.reportesGeneradosService.findOne(+id);
+    return this.reportesGeneradosService.findOne(id);
   }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateReportesGeneradoDto: UpdateReportesGeneradoDto) {
-    return this.reportesGeneradosService.update(+id, updateReportesGeneradoDto);
+    return this.reportesGeneradosService.update(id, updateReportesGeneradoDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.reportesGeneradosService.remove(+id);
+    return this.reportesGeneradosService.remove(id);
   }
 }

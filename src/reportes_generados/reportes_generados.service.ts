@@ -1,26 +1,43 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateReportesGeneradoDto } from './dto/create-reportes_generado.dto';
 import { UpdateReportesGeneradoDto } from './dto/update-reportes_generado.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { ReportesGenerado } from './entities/reportes_generado.entity';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class ReportesGeneradosService {
-  create(createReportesGeneradoDto: CreateReportesGeneradoDto) {
-    return 'This action adds a new reportesGenerado';
+
+  constructor(
+    @InjectRepository(ReportesGenerado)
+    private readonly reportesGeneradosRepository: Repository<ReportesGenerado>,
+  ){}
+
+  async create(createReportesGeneradoDto: CreateReportesGeneradoDto) {
+    const ReportesGenerados = await this.reportesGeneradosRepository.create(createReportesGeneradoDto);
+    return await this.reportesGeneradosRepository.save(ReportesGenerados);
   }
 
-  findAll() {
-    return `This action returns all reportesGenerados`;
+  async findAll() {
+    return await this.reportesGeneradosRepository.find();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} reportesGenerado`;
+  async findOne(id: string) {
+    const Reportesgenerados = await this.reportesGeneradosRepository.findOne({where: {id}});
+    if(!Reportesgenerados){
+      throw new NotFoundException(`El Reporte Generado con id ${id} no fue encontrado`);
+    } 
+    return Reportesgenerados;
   }
 
-  update(id: number, updateReportesGeneradoDto: UpdateReportesGeneradoDto) {
-    return `This action updates a #${id} reportesGenerado`;
+  async update(id: string, updateReportesGeneradoDto: UpdateReportesGeneradoDto) {
+    const reportesGenerados = await this.findOne(id);
+    Object.assign(reportesGenerados, updateReportesGeneradoDto);
+    return await this.reportesGeneradosRepository.save(reportesGenerados);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} reportesGenerado`;
+  async remove(id: string) {
+    const REPORTESgenerados = await this.findOne(id);
+    await this.reportesGeneradosRepository.remove(REPORTESgenerados);
   }
 }

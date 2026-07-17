@@ -19,16 +19,16 @@ export class CuentasContablesController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.cuentasContablesService.findOne(+id);
+    return this.cuentasContablesService.findOne(id);
   }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateCuentasContableDto: UpdateCuentasContableDto) {
-    return this.cuentasContablesService.update(+id, updateCuentasContableDto);
+    return this.cuentasContablesService.update(id, updateCuentasContableDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.cuentasContablesService.remove(+id);
+    return this.cuentasContablesService.remove(id);
   }
 }

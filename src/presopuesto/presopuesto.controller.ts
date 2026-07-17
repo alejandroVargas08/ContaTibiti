@@ -19,16 +19,16 @@ export class PresopuestoController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.presopuestoService.findOne(+id);
+    return this.presopuestoService.findOne(id);
   }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updatePresopuestoDto: UpdatePresopuestoDto) {
-    return this.presopuestoService.update(+id, updatePresopuestoDto);
+    return this.presopuestoService.update(id, updatePresopuestoDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.presopuestoService.remove(+id);
+    return this.presopuestoService.remove(id);
   }
 }

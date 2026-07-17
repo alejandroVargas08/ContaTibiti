@@ -1,26 +1,41 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateCuentasContableDto } from './dto/create-cuentas_contable.dto';
 import { UpdateCuentasContableDto } from './dto/update-cuentas_contable.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { CuentasContable } from './entities/cuentas_contable.entity';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class CuentasContablesService {
-  create(createCuentasContableDto: CreateCuentasContableDto) {
-    return 'This action adds a new cuentasContable';
+  constructor(
+    @InjectRepository(CuentasContable)
+      private readonly CuentasContablesRepository: Repository<CuentasContable>,
+  ){}
+  async create(createCuentasContableDto: CreateCuentasContableDto) {
+    const Cuentas_contables = await this.CuentasContablesRepository.create(createCuentasContableDto);
+    return await this.CuentasContablesRepository.save(Cuentas_contables);
   }
 
-  findAll() {
-    return `This action returns all cuentasContables`;
+  async findAll() {
+    return await this.CuentasContablesRepository.find();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} cuentasContable`;
+  async findOne(id: string) {
+    const CuentasContables = await this.CuentasContablesRepository.findOne({where: {id}});
+    if(!CuentasContables){
+      throw new NotFoundException(`La Cuenta Contable con el id ${id} no fue encontrada`);
+    }
+    return CuentasContables
   }
 
-  update(id: number, updateCuentasContableDto: UpdateCuentasContableDto) {
-    return `This action updates a #${id} cuentasContable`;
+  async update(id: string, updateCuentasContableDto: UpdateCuentasContableDto) {
+    const CuentasContable = await this.findOne(id);
+    Object.assign(CuentasContable, updateCuentasContableDto);
+    return await this.CuentasContablesRepository.save(CuentasContable);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} cuentasContable`;
+  async remove(id: string) {
+    const CuentaContable = await this.findOne(id);
+    await this.CuentasContablesRepository.remove(CuentaContable);
   }
 }
